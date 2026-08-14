@@ -44,9 +44,9 @@ const CV = {
   ────────────────────────────────────────── */
   social: {
     linkedin: "https://www.linkedin.com/in/vane-milevski-28351a154/",
-    github:   "https://github.com/VaneMilevski",
-    xing:     "https://www.xing.com/profile/Vane_Milevski",
-    twitter:  "",
+    github: "https://github.com/VaneMilevski",
+    xing: "https://www.xing.com/profile/Vane_Milevski",
+    twitter: "",
   },
 
   /* ──────────────────────────────────────────
@@ -56,7 +56,7 @@ const CV = {
   // Write 2 paragraphs about yourself. Each paragraph is a separate string.
   bio: [
     "I'm a Production Manager and Engineer with a Bachelor of Science in Production Informatics from Ss. Cyril and Methodius University in Skopje. Currently leading the Low-Voltage and Metal Construction production at Transformare GmbH in Wittenberge, Germany, where I oversee a team of approximately 30 employees and drive digitalization initiatives across the production floor.",
-    "Having joined Transformare GmbH in 2022 as a Design Engineer, I quickly built a reputation for precision and innovation, developing product libraries, building thermal simulation models and delivering engineering solutions that met both technical and commercial requirements. This strong performance led to my promotion to Production Manager in February 2025, where I now oversee the day-to-day operations of the production department, managing teams, workflows and output directly on the production floor.",
+    "Having joined Transformare GmbH in 2022 as a Design Engineer, I quickly built a reputation for precision and innovation, developing product libraries, building thermal simulation models and delivering engineering solutions that met both technical and commercial requirements. This strong performance led to my promotion to Production Manager in February 2026, where I now oversee the day-to-day operations of the production department, managing teams, workflows and output directly on the production floor.",
   ],
 
   // Numbers shown under your bio — change to your real stats
@@ -78,7 +78,7 @@ const CV = {
     {
       role: "Production Manager - Low Voltage & Metal Construction",
       company: "Transformare GmbH",
-      period: "Feb 2025 — Present",
+      period: "Feb 2026 — Present",
       location: "Wittenberge, Germany",
       current: true,
       bullets: [
@@ -99,7 +99,7 @@ const CV = {
     {
       role: "Design Engineer",
       company: "Transformare GmbH",
-      period: "Aug 2022 — Feb 2025",
+      period: "Aug 2022 — Feb 2026",
       location: "Wittenberge, Germany",
       current: false,
       bullets: [
@@ -137,14 +137,14 @@ const CV = {
   ],
 
   softSkills: [
-    { name: "Team Leadership",    level: 92 },
-    { name: "Production Planning",level: 90 },
-    { name: "Problem Solving",    level: 88 },
-    { name: "Communication",      level: 85 },
-    { name: "Decision Making",    level: 87 },
-    { name: "Time Management",    level: 89 },
-    { name: "Adaptability",       level: 86 },
-    { name: "Attention to Detail",level: 91 },
+    { name: "Team Leadership", level: 92 },
+    { name: "Production Planning", level: 90 },
+    { name: "Problem Solving", level: 88 },
+    { name: "Communication", level: 85 },
+    { name: "Decision Making", level: 87 },
+    { name: "Time Management", level: 89 },
+    { name: "Adaptability", level: 86 },
+    { name: "Attention to Detail", level: 91 },
   ],
 
   // Tag cloud — add or remove items freely
@@ -238,13 +238,13 @@ const CV = {
    Edit only the text values below to update the German site.
 ============================================================ */
 const CV_DE = {
-  name:           "Vane Milevski",
-  initials:       "VM",
-  location:       "Wittenberge, Deutschland",
-  email:          "vanemilevski@hotmail.com",
-  phone:          "+49 152 57410477",
+  name: "Vane Milevski",
+  initials: "VM",
+  location: "Wittenberge, Deutschland",
+  email: "vanemilevski@hotmail.com",
+  phone: "+49 152 57410477",
   languages_info: "Englisch, Deutsch, Mazedonisch",
-  available:      false,
+  available: false,
 
   heroDescription: "",
 
@@ -257,114 +257,136 @@ const CV_DE = {
   social: CV.social,
 
   aboutSubtitle: "Ein engagierter Fachmann, der großartige Dinge aufbaut",
-  contactIntro:  "Ich bin derzeit beschäftigt und suche nicht aktiv nach einer neuen Stelle. Wenn Sie jedoch ein interessantes Projekt haben oder einfach in Kontakt treten möchten, freue ich mich über Ihre Nachricht.",
+  contactIntro:
+    "Ich bin derzeit beschäftigt und suche nicht aktiv nach einer neuen Stelle. Wenn Sie jedoch ein interessantes Projekt haben oder einfach in Kontakt treten möchten, freue ich mich über Ihre Nachricht.",
 
   bio: [
     "Ich bin Produktionsleiter und Ingenieur mit einem Bachelor of Science in Produktionsinformatik der Universität Ss. Kyrill und Method in Skopje. Derzeit leite ich die Produktion im Bereich Niederspannung und Metallbau bei der Transformare GmbH in Wittenberge, wo ich ein Team von ca. 30 Mitarbeitern führe und Digitalisierungsinitiativen in der Produktion vorantreibe.",
-    "Nachdem ich 2022 als Konstruktionsingenieur bei der Transformare GmbH begonnen hatte, baute ich schnell einen guten Ruf für Präzision und Innovation auf – durch die Entwicklung von Produktbibliotheken, thermischen Simulationsmodellen und technischen Lösungen. Diese Leistung führte zu meiner Beförderung zum Produktionsleiter im Februar 2025, wo ich nun den täglichen Betrieb der Produktionsabteilung verantworte und Teams, Abläufe und Output direkt in der Produktion steuere.",
+    "Nachdem ich 2022 als Konstruktionsingenieur bei der Transformare GmbH begonnen hatte, baute ich schnell einen guten Ruf für Präzision und Innovation auf – durch die Entwicklung von Produktbibliotheken, thermischen Simulationsmodellen und technischen Lösungen. Diese Leistung führte zu meiner Beförderung zum Produktionsleiter im Februar 2026, wo ich nun den täglichen Betrieb der Produktionsabteilung verantworte und Teams, Abläufe und Output direkt in der Produktion steuere.",
   ],
 
   stats: [
-    { number: "5+",  label: "Jahre Erfahrung"    },
-    { number: "30+", label: "Teammitglieder"      },
-    { number: "3+",  label: "Projekte abgeschlossen" },
+    { number: "5+", label: "Jahre Erfahrung" },
+    { number: "30+", label: "Teammitglieder" },
+    { number: "3+", label: "Projekte abgeschlossen" },
   ],
 
-  footerTagline: "Produktionsingenieur & Full-Stack-Entwickler — derzeit beschäftigt, aber offen für interessante Gespräche.",
+  footerTagline:
+    "Produktionsingenieur & Full-Stack-Entwickler — derzeit beschäftigt, aber offen für interessante Gespräche.",
 
   experience: [
     {
-      role:     "Produktionsleiter — Niederspannung & Metallbau",
-      company:  "Transformare GmbH",
-      period:   "Feb 2025 — Heute",
+      role: "Produktionsleiter — Niederspannung & Metallbau",
+      company: "Transformare GmbH",
+      period: "Feb 2026 — Heute",
       location: "Wittenberge, Deutschland",
-      current:  true,
+      current: true,
       bullets: [
         "Beförderung zur Leitung eines multidisziplinären Teams von ca. 30 Mitarbeitern in der Produktion von Niederspannungsschaltanlagen und Metallbaukonstruktionen",
         "Verantwortlich für Produktionsplanung, Lieferstatus-Koordination und Materialverfügbarkeit mit SAP und Microsoft Excel",
         "Vorantreiben der unternehmensweiten Digitalisierung durch Entwicklung von Datenaufbereitungs- und Visualisierungsskripten für interne Berichterstattung und Produktionskontrolle",
         "Überwachung der personellen und technologischen Weiterentwicklung der Produktionsabteilung",
       ],
-      tags: ["Produktionsmanagement", "Teamführung", "Produktionsplanung", "SAP", "Microsoft Office", "Datenvisualisierung"],
+      tags: [
+        "Produktionsmanagement",
+        "Teamführung",
+        "Produktionsplanung",
+        "SAP",
+        "Microsoft Office",
+        "Datenvisualisierung",
+      ],
     },
     {
-      role:     "Konstruktionsingenieur",
-      company:  "Transformare GmbH",
-      period:   "Aug 2022 — Feb 2025",
+      role: "Konstruktionsingenieur",
+      company: "Transformare GmbH",
+      period: "Aug 2022 — Feb 2026",
       location: "Wittenberge, Deutschland",
-      current:  false,
+      current: false,
       bullets: [
         "Aufbau einer umfassenden Produktbibliothek der Konstruktionsabteilung mit Autodesk Inventor unter Berücksichtigung von Kunden-, internen und produktionsspezifischen Anforderungen",
         "Entwicklung softwarebasierter thermischer Simulationsmodelle mit COMSOL zur Optimierung der Wärmeverteilung in Produktlinien",
         "Erstellung technischer Konstruktionszeichnungen, Dokumentationen und Berichte mit Microsoft Office und Excel",
         "Enge Zusammenarbeit mit Produktions- und Managementteams zur Abstimmung von Designlösungen mit den Fertigungsmöglichkeiten",
       ],
-      tags: ["Autodesk Inventor", "COMSOL", "CAD-Konstruktion", "SAP", "Microsoft Office", "Technische Dokumentation"],
+      tags: [
+        "Autodesk Inventor",
+        "COMSOL",
+        "CAD-Konstruktion",
+        "SAP",
+        "Microsoft Office",
+        "Technische Dokumentation",
+      ],
     },
   ],
 
   technicalSkills: CV.technicalSkills,
   softSkills: [
-    { name: "Teamführung",          level: 92 },
-    { name: "Produktionsplanung",   level: 90 },
-    { name: "Problemlösung",        level: 88 },
-    { name: "Kommunikation",        level: 85 },
+    { name: "Teamführung", level: 92 },
+    { name: "Produktionsplanung", level: 90 },
+    { name: "Problemlösung", level: 88 },
+    { name: "Kommunikation", level: 85 },
     { name: "Entscheidungsfindung", level: 87 },
-    { name: "Zeitmanagement",       level: 89 },
-    { name: "Anpassungsfähigkeit",  level: 86 },
-    { name: "Detailgenauigkeit",    level: 91 },
+    { name: "Zeitmanagement", level: 89 },
+    { name: "Anpassungsfähigkeit", level: 86 },
+    { name: "Detailgenauigkeit", level: 91 },
   ],
   tools: CV.tools,
 
   spokenLanguages: [
     { name: "Mazedonisch", dots: 5, level: "Muttersprache" },
-    { name: "Deutsch",     dots: 4, level: "Fortgeschritten" },
-    { name: "Englisch",    dots: 4, level: "Fließend" },
+    { name: "Deutsch", dots: 4, level: "Fortgeschritten" },
+    { name: "Englisch", dots: 4, level: "Fließend" },
   ],
 
   education: [
     {
-      type:        "Bachelorabschluss (BSc)",
-      title:       "Produktionsinformatik",
-      institution: "Universität Ss. Kyrill und Method — Fakultät für Maschinenbau, Skopje",
-      period:      "Okt 2014 — Jul 2019",
-      description: "Abgeschlossen mit 180 ECTS-Punkten und einem Notendurchschnitt von 7,18/10. Das Studium umfasste Produktionsautomatisierung, Konstruktionstechnik (2D/3D-CAD), Datenbanken, Programmierung, Elektrotechnik und technische Mechanik. Der Abschluss wurde von ENIC-NARIC offiziell als gleichwertig mit einem deutschen Bachelorabschluss anerkannt.",
-      iconClass:   "",
+      type: "Bachelorabschluss (BSc)",
+      title: "Produktionsinformatik",
+      institution:
+        "Universität Ss. Kyrill und Method — Fakultät für Maschinenbau, Skopje",
+      period: "Okt 2014 — Jul 2019",
+      description:
+        "Abgeschlossen mit 180 ECTS-Punkten und einem Notendurchschnitt von 7,18/10. Das Studium umfasste Produktionsautomatisierung, Konstruktionstechnik (2D/3D-CAD), Datenbanken, Programmierung, Elektrotechnik und technische Mechanik. Der Abschluss wurde von ENIC-NARIC offiziell als gleichwertig mit einem deutschen Bachelorabschluss anerkannt.",
+      iconClass: "",
     },
     {
-      type:        "Zertifikat",
-      title:       "Full-Stack Academy",
+      type: "Zertifikat",
+      title: "Full-Stack Academy",
       institution: "Brainster Next College (Akkreditierte Hochschule)",
-      period:      "Ausgestellt: 22. Januar 2025",
-      description: "Anerkanntes Zertifikat vom Brainster Next College, einer akkreditierten Hochschule in Nordmazedonien. Bestätigt Kompetenzen in der Full-Stack-Webentwicklung auf akademischem Niveau.",
-      iconClass:   "cert2",
+      period: "Ausgestellt: 22. Januar 2025",
+      description:
+        "Anerkanntes Zertifikat vom Brainster Next College, einer akkreditierten Hochschule in Nordmazedonien. Bestätigt Kompetenzen in der Full-Stack-Webentwicklung auf akademischem Niveau.",
+      iconClass: "cert2",
     },
   ],
 
   projects: [
     {
-      title:       "CyberWare Global Defense",
-      description: "Abschlussprojekt der Brainster Full-Stack-Akademie. Eine Full-Stack-Webanwendung entwickelt mit Laravel, JavaScript und MySQL, die End-to-End-Entwicklungsfähigkeiten vom Datenbankdesign bis zur Frontend-Oberfläche demonstriert.",
-      icon:        "shield-alt",
-      demo:        "",
-      code:        "",
-      tags:        ["Laravel", "PHP", "JavaScript", "MySQL", "Bootstrap"],
+      title: "CyberWare Global Defense",
+      description:
+        "Abschlussprojekt der Brainster Full-Stack-Akademie. Eine Full-Stack-Webanwendung entwickelt mit Laravel, JavaScript und MySQL, die End-to-End-Entwicklungsfähigkeiten vom Datenbankdesign bis zur Frontend-Oberfläche demonstriert.",
+      icon: "shield-alt",
+      demo: "",
+      code: "",
+      tags: ["Laravel", "PHP", "JavaScript", "MySQL", "Bootstrap"],
     },
     {
-      title:       "BrainsterLabs",
-      description: "Akademieprojekt, das eine reale Plattform mit modernen Webtechnologien simuliert. Schwerpunkt auf sauberer Architektur, responsivem Design und datenbankgesteuertem Content-Management.",
-      icon:        "flask",
-      demo:        "",
-      code:        "",
-      tags:        ["PHP", "JavaScript", "CSS", "MySQL"],
+      title: "BrainsterLabs",
+      description:
+        "Akademieprojekt, das eine reale Plattform mit modernen Webtechnologien simuliert. Schwerpunkt auf sauberer Architektur, responsivem Design und datenbankgesteuertem Content-Management.",
+      icon: "flask",
+      demo: "",
+      code: "",
+      tags: ["PHP", "JavaScript", "CSS", "MySQL"],
     },
     {
-      title:       "Brainster Library",
-      description: "Eine Full-Stack-Bibliotheksverwaltungsanwendung, entwickelt während des Brainster-Akademieprogramms. Funktionen: Benutzerauthentifizierung, Buchkatalogisierung und dynamisches Content-Rendering.",
-      icon:        "book",
-      demo:        "",
-      code:        "",
-      tags:        ["Laravel", "PHP", "Bootstrap", "MySQL"],
+      title: "Brainster Library",
+      description:
+        "Eine Full-Stack-Bibliotheksverwaltungsanwendung, entwickelt während des Brainster-Akademieprogramms. Funktionen: Benutzerauthentifizierung, Buchkatalogisierung und dynamisches Content-Rendering.",
+      icon: "book",
+      demo: "",
+      code: "",
+      tags: ["Laravel", "PHP", "Bootstrap", "MySQL"],
     },
   ],
 };
