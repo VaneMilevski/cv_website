@@ -127,13 +127,13 @@ const CV = {
   // Progress bars (0–100)
   technicalSkills: [
     { name: "Autodesk Inventor (CAD)", level: 90 },
-    { name: "COMSOL (Simulation)", level: 30 },
     { name: "SAP", level: 78 },
     { name: "Microsoft Office", level: 92 },
     { name: "HTML / CSS / SCSS", level: 88 },
     { name: "JavaScript", level: 78 },
     { name: "PHP / Laravel", level: 74 },
     { name: "Databases (SQL)", level: 80 },
+    { name: "COMSOL (Simulation)", level: 30 },
   ],
 
   softSkills: [
