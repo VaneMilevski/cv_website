@@ -1,36 +1,99 @@
 'use strict';
 /**
  * enhance.js — modern UI extras, loaded after script.js.
- *  1. Scroll progress bar
- *  2. Cursor-follow glow in the hero + spotlight on cards
- *  3. Animated stat counters
- *  4. Command palette (Ctrl/Cmd+K or "/") with search over the whole CV
+ *  - Scroll progress bar, hero parallax, particle network, cursor glow
+ *  - Card spotlight + 3D tilt, magnetic buttons, cursor ring
+ *  - Animated stat counters
+ *  - Circular-reveal theme switch (View Transitions API)
  * Everything is optional: if this file fails, the site still works.
  */
 (function () {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer  = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
 
-  /* ── 1. Scroll progress ───────────────────── */
+  /* ── Scroll progress + hero parallax ──────── */
   const bar = document.createElement('div');
   bar.id = 'scroll-progress';
   document.body.prepend(bar);
 
-  function updateProgress() {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
-  }
-  addEventListener('scroll', updateProgress, { passive: true });
-  addEventListener('resize', updateProgress);
-  updateProgress();
+  const hero   = document.getElementById('hero');
+  const heroBg = hero && hero.querySelector('.hero-bg');
 
-  /* ── 2a. Hero glow follows the cursor ─────── */
-  const hero = document.getElementById('hero');
-  if (hero && finePointer && !reduceMotion) {
+  function onScroll() {
+    const max = root.scrollHeight - root.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? root.scrollTop / max : 0})`;
+    if (heroBg && !reduceMotion && root.scrollTop < innerHeight * 1.2) {
+      heroBg.style.transform = `translateY(${root.scrollTop * 0.25}px)`;
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ── Hero: particle network ───────────────── */
+  if (heroBg && !reduceMotion) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    heroBg.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1, pts = [], color = '0,212,255', visible = true;
+
+    function readColor() {
+      const hex = getComputedStyle(root).getPropertyValue('--accent').trim();
+      const m = /^#([0-9a-f]{6})$/i.exec(hex);
+      if (m) {
+        const n = parseInt(m[1], 16);
+        color = `${n >> 16}, ${(n >> 8) & 255}, ${n & 255}`;
+      }
+    }
+    function resize() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(70, (w * h) / 22000));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      }));
+    }
+    function frame() {
+      if (visible && !document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          ctx.fillStyle = `rgba(${color}, 0.55)`;
+          ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+            if (d < 140 * 140) {
+              ctx.strokeStyle = `rgba(${color}, ${0.22 * (1 - Math.sqrt(d) / 140)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    readColor(); resize(); frame();
+    addEventListener('resize', resize);
+    new MutationObserver(readColor).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+  }
+
+  /* ── Hero: glow follows the cursor ────────── */
+  if (heroBg && finePointer && !reduceMotion) {
     const glow = document.createElement('div');
     glow.className = 'hero-glow';
-    hero.querySelector('.hero-bg').appendChild(glow);
+    heroBg.appendChild(glow);
     let raf = 0;
     hero.addEventListener('mousemove', (e) => {
       if (raf) return;
@@ -45,26 +108,75 @@
     hero.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
   }
 
-  /* ── 2b. Spotlight on cards ───────────────── */
+  /* ── Cards: spotlight + 3D tilt ───────────── */
   if (finePointer) {
-    const cards = document.querySelectorAll('.timeline-card, .project-card, .edu-card');
-    cards.forEach(card => {
+    const spotSel = '.timeline-card, .project-card, .edu-card, .skill-category';
+    document.querySelectorAll(spotSel).forEach(card => {
       card.classList.add('spot-card');
       const g = document.createElement('span');
       g.className = 'spot-glow';
       g.setAttribute('aria-hidden', 'true');
       card.prepend(g);
     });
+
+    const tiltSel = '.project-card, .edu-card, .skill-category';
     document.addEventListener('mousemove', (e) => {
       const card = e.target.closest && e.target.closest('.spot-card');
       if (!card) return;
       const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      if (!reduceMotion && card.matches(tiltSel)) {
+        const rx = ((y / r.height) - 0.5) * -6;
+        const ry = ((x / r.width) - 0.5) * 6;
+        card.style.transition = 'transform 0.08s linear';
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      }
     }, { passive: true });
+    document.addEventListener('mouseout', (e) => {
+      const card = e.target.closest && e.target.closest('.spot-card');
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.transition = '';
+        card.style.transform = '';
+      }
+    });
   }
 
-  /* ── 3. Animated counters ─────────────────── */
+  /* ── Magnetic buttons ─────────────────────── */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.btn, .nav-btn, .social-link, .social-btn, .theme-toggle').forEach(b => {
+      b.addEventListener('mousemove', (e) => {
+        const r = b.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+        b.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* ── Cursor ring ──────────────────────────── */
+  if (finePointer && !reduceMotion) {
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+    let tx = -100, ty = -100, cx = -100, cy = -100;
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      ring.classList.toggle('hover', !!e.target.closest('a, button, input, textarea, .spot-card'));
+      ring.style.opacity = '1';
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { ring.style.opacity = '0'; });
+    (function loop() {
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      ring.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ── Animated counters ────────────────────── */
   const counters = document.querySelectorAll('.stat-number');
   if (counters.length && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
@@ -85,175 +197,34 @@
     const t0 = performance.now(), dur = 1200;
     (function frame(now) {
       const p = Math.min((now - t0) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      node.textContent = `${pre}${Math.round(target * eased)}${post}`;
+      node.textContent = `${pre}${Math.round(target * (1 - Math.pow(1 - p, 3)))}${post}`;
       if (p < 1) requestAnimationFrame(frame);
     })(t0);
   }
 
-  /* ── 4. Command palette ───────────────────── */
-  if (typeof CV === 'undefined') return;
+  /* ── Theme switch: circular reveal ────────── */
+  const themeBtn  = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  if (themeBtn && document.startViewTransition && !reduceMotion) {
+    // Capture phase: runs before the plain handler in script.js, which we then skip.
+    themeBtn.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      const r = themeBtn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-  const SECTIONS = [
-    ['about',      'About',      'user'],
-    ['experience', 'Experience', 'briefcase'],
-    ['skills',     'Skills',     'code'],
-    ['education',  'Education',  'graduation-cap'],
-    ['projects',   'Projects',   'folder-open'],
-    ['contact',    'Contact',    'envelope'],
-  ];
-
-  function goTo(id) {
-    const t = document.getElementById(id);
-    if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      const t = document.startViewTransition(() => {
+        localStorage.setItem('theme', next);
+        root.setAttribute('data-theme', next);
+        themeIcon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+      });
+      t.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+    }, true);
   }
-
-  // Build the searchable index once, straight from data.js
-  const items = [];
-  SECTIONS.forEach(([id, label, ic]) => {
-    items.push({ group: 'Go to', label, icon: ic, hay: label.toLowerCase(), run: () => goTo(id) });
-  });
-  items.push({
-    group: 'Actions', label: 'Toggle light / dark mode', icon: 'circle-half-stroke',
-    hay: 'toggle theme dark light mode', run: () => document.getElementById('theme-toggle').click(),
-  });
-  items.push({
-    group: 'Actions', label: `Email ${CV.email}`, icon: 'envelope',
-    hay: 'email mail contact write', run: () => { location.href = `mailto:${CV.email}`; },
-  });
-  Object.entries(CV.social || {}).forEach(([key, url]) => {
-    if (!url) return;
-    const names = { linkedin: 'LinkedIn', xing: 'XING', github: 'GitHub', twitter: 'Twitter' };
-    items.push({
-      group: 'Actions', label: `Open ${names[key] || key}`, icon: 'arrow-up-right-from-square',
-      hay: `${key} ${names[key] || ''} social profile`.toLowerCase(),
-      run: () => window.open(url, '_blank', 'noopener'),
-    });
-  });
-  (CV.experience || []).forEach(j => items.push({
-    group: 'Experience', label: `${j.role} — ${j.company}`, icon: 'briefcase',
-    sub: j.period, hay: [j.role, j.company, j.period, ...(j.bullets || []), ...(j.tags || [])].join(' ').toLowerCase(),
-    run: () => goTo('experience'),
-  }));
-  [...(CV.technicalSkills || []), ...(CV.softSkills || [])].forEach(s => items.push({
-    group: 'Skills', label: s.name, icon: 'code', sub: `${s.level}%`, hay: s.name.toLowerCase(), run: () => goTo('skills'),
-  }));
-  (CV.tools || []).forEach(t => items.push({
-    group: 'Skills', label: t, icon: 'wrench', hay: t.toLowerCase(), run: () => goTo('skills'),
-  }));
-  (CV.education || []).forEach(e => items.push({
-    group: 'Education', label: e.title, icon: 'graduation-cap', sub: e.institution,
-    hay: [e.title, e.institution, e.type, e.description].join(' ').toLowerCase(), run: () => goTo('education'),
-  }));
-  (CV.projects || []).forEach(p => items.push({
-    group: 'Projects', label: p.title, icon: 'folder-open',
-    hay: [p.title, p.description, ...(p.tags || [])].join(' ').toLowerCase(), run: () => goTo('projects'),
-  }));
-
-  function search(q) {
-    q = q.trim().toLowerCase();
-    if (!q) return items.filter(i => i.group === 'Go to' || i.group === 'Actions').slice(0, 9);
-    const words = q.split(/\s+/);
-    return items
-      .filter(i => words.every(w => i.hay.includes(w)))
-      .map(i => ({ i, score: i.label.toLowerCase().includes(q) ? 0 : 1 }))
-      .sort((a, b) => a.score - b.score)
-      .map(x => x.i)
-      .slice(0, 9);
-  }
-
-  // DOM
-  const overlay = document.createElement('div');
-  overlay.className = 'cmdk-overlay';
-  overlay.hidden = true;
-  overlay.innerHTML = `
-    <div class="cmdk" role="dialog" aria-modal="true" aria-label="Quick search">
-      <div class="cmdk-input-wrap">
-        <i class="fas fa-search"></i>
-        <input class="cmdk-input" type="text" placeholder="Search my CV — try “SAP”, “Python”, “team”…"
-               autocomplete="off" spellcheck="false" aria-label="Search" />
-        <kbd>Esc</kbd>
-      </div>
-      <ul class="cmdk-list" role="listbox"></ul>
-      <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span></div>
-    </div>`;
-  document.body.appendChild(overlay);
-
-  const input = overlay.querySelector('.cmdk-input');
-  const list  = overlay.querySelector('.cmdk-list');
-  let results = [], active = 0, lastFocus = null;
-
-  function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-
-  function render() {
-    results = search(input.value);
-    active = Math.min(active, Math.max(results.length - 1, 0));
-    if (!results.length) {
-      list.innerHTML = '<li class="cmdk-empty">No matches — try another keyword.</li>';
-      return;
-    }
-    let html = '', group = '';
-    results.forEach((r, idx) => {
-      if (r.group !== group) { group = r.group; html += `<li class="cmdk-group" role="presentation">${esc(group)}</li>`; }
-      html += `<li class="cmdk-item${idx === active ? ' active' : ''}" role="option" data-i="${idx}" aria-selected="${idx === active}">
-        <i class="fas fa-${r.icon}"></i><span class="cmdk-label">${esc(r.label)}</span>${r.sub ? `<span class="cmdk-sub">${esc(r.sub)}</span>` : ''}</li>`;
-    });
-    list.innerHTML = html;
-    const a = list.querySelector('.cmdk-item.active');
-    if (a) a.scrollIntoView({ block: 'nearest' });
-  }
-
-  function open() {
-    lastFocus = document.activeElement;
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    input.value = ''; active = 0; render();
-    input.focus();
-  }
-  function close() {
-    overlay.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function choose(idx) {
-    const r = results[idx];
-    if (!r) return;
-    close();
-    setTimeout(r.run, 60);
-  }
-
-  input.addEventListener('input', () => { active = 0; render(); });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % Math.max(results.length, 1); render(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + results.length) % Math.max(results.length, 1); render(); }
-    else if (e.key === 'Enter') { e.preventDefault(); choose(active); }
-  });
-  list.addEventListener('click', (e) => {
-    const li = e.target.closest('.cmdk-item');
-    if (li) choose(Number(li.dataset.i));
-  });
-  list.addEventListener('mousemove', (e) => {
-    const li = e.target.closest('.cmdk-item');
-    if (li && Number(li.dataset.i) !== active) {
-      list.querySelector('.cmdk-item.active')?.classList.remove('active');
-      active = Number(li.dataset.i);
-      li.classList.add('active');
-    }
-  });
-  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
-
-  document.addEventListener('keydown', (e) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      overlay.hidden ? open() : close();
-    } else if (e.key === '/' && !typing && overlay.hidden) {
-      e.preventDefault(); open();
-    } else if (e.key === 'Escape' && !overlay.hidden) {
-      close();
-    }
-  });
-
-  const btn = document.getElementById('cmdk-btn');
-  if (btn) btn.addEventListener('click', open);
 })();
