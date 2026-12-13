@@ -48,7 +48,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  /* Sections have 100px top padding; the fixed navbar (~86px) covers most of it,
+     so scroll the section to the very top and the tag lands just under the navbar. */
+  scroll-padding-top: 0;
 }
 
 body {
