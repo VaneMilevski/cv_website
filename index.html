@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loading...</title>
     <meta name="description" content="" />
+    <link rel="canonical" href="https://vanemilevski.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vane Milevski — Production Manager & Engineer" />
+    <meta property="og:description" content="CV and portfolio of Vane Milevski: production management, digitalization and full-stack development." />
+    <meta property="og:url" content="https://vanemilevski.com/" />
+    <meta name="twitter:card" content="summary" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNN8394ESQ"></script>
@@ -52,6 +58,9 @@
           </li>
         </ul>
         <div class="nav-right">
+          <button class="cmdk-btn" id="cmdk-btn" aria-label="Quick search (Ctrl+K)" title="Quick search (Ctrl+K)">
+            <i class="fas fa-search"></i><kbd>Ctrl K</kbd>
+          </button>
           <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">
             <i class="fas fa-sun" id="theme-icon"></i>
           </button>
@@ -148,12 +157,6 @@
                 <span class="info-value">
                   <a id="about-email" href="#"></a>
                 </span>
-              </div>
-              <div class="info-item">
-                <span class="info-label"
-                  ><i class="fas fa-phone"></i>Phone</span
-                >
-                <span class="info-value" id="about-phone"></span>
               </div>
               <div class="info-item">
                 <span class="info-label"
@@ -271,18 +274,6 @@
                   ></span>
                 </div>
               </a>
-              <a id="contact-phone" href="#" class="contact-detail-item">
-                <div class="contact-detail-icon">
-                  <i class="fas fa-phone"></i>
-                </div>
-                <div>
-                  <span class="contact-detail-label">Phone</span>
-                  <span
-                    class="contact-detail-value"
-                    id="contact-phone-value"
-                  ></span>
-                </div>
-              </a>
               <div class="contact-detail-item">
                 <div class="contact-detail-icon">
                   <i class="fas fa-map-marker-alt"></i>
@@ -381,5 +372,6 @@
     <!-- Load your data first, then the script -->
     <script src="data.js"></script>
     <script src="script.js"></script>
+    <script src="enhance.js"></script>
   </body>
 </html>

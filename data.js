@@ -22,9 +22,8 @@ const CV = {
   ────────────────────────────────────────── */
   name: "Vane Milevski", // shown in hero, footer, nav logo
   initials: "VM", // 2-3 letters shown in the top-left nav logo
-  location: "Wittenberge, Germany",
+  location: "Germany", // country only on purpose (privacy)
   email: "vanemilevski@hotmail.com",
-  phone: "+49 152 57410477",
   languages_info: "English, German, Macedonian", // languages line in the About info box
   available: true, // true = shows green "Available for hire" badge
 
@@ -240,9 +239,8 @@ const CV = {
 const CV_DE = {
   name: "Vane Milevski",
   initials: "VM",
-  location: "Wittenberge, Deutschland",
+  location: "Deutschland",
   email: "vanemilevski@hotmail.com",
-  phone: "+49 152 57410477",
   languages_info: "Englisch, Deutsch, Mazedonisch",
   available: false,
 

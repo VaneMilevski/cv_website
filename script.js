@@ -52,7 +52,6 @@ function renderCV() {
   el('about-location').textContent       = d.location;
   el('about-email').textContent          = d.email;
   el('about-email').href                 = `mailto:${d.email}`;
-  el('about-phone').textContent          = d.phone;
   el('about-languages-info').textContent = d.languages_info;
 
   /* ── Stats ── */
@@ -95,8 +94,6 @@ function renderCV() {
   /* ── Contact details ── */
   el('contact-email').href             = `mailto:${d.email}`;
   el('contact-email-value').textContent = d.email;
-  el('contact-phone').href             = `tel:${d.phone.replace(/\s/g, '')}`;
-  el('contact-phone-value').textContent = d.phone;
   el('contact-location').textContent   = d.location;
   el('contact-social').innerHTML       = buildSocialLinks(d.social, d.email, 'social-btn');
 

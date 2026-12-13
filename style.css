@@ -1276,10 +1276,163 @@ button     { cursor: pointer; border: none; background: none; font-family: inher
 }
 
 /* =========================================
+   MODERN EXTRAS (enhance.js)
+========================================= */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1100;
+  pointer-events: none;
+}
+
+/* Hero: drifting aurora + cursor glow */
+.hero-bg::before { animation: aurora-a 18s ease-in-out infinite alternate; }
+.hero-bg::after  { animation: aurora-b 22s ease-in-out infinite alternate; }
+@keyframes aurora-a {
+  from { transform: translateX(-50%) translate(-120px, 0) scale(1); }
+  to   { transform: translateX(-50%) translate(140px, 90px) scale(1.25); }
+}
+@keyframes aurora-b {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-160px, -70px) scale(1.3); }
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--hx, 50%) var(--hy, 40%), var(--accent-dim), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Card spotlight */
+.spot-card { position: relative; }
+.spot-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--accent-dim), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.spot-card:hover > .spot-glow { opacity: 1; }
+
+/* Nav search button */
+.cmdk-btn {
+  height: 40px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+.cmdk-btn:hover { color: var(--accent); border-color: var(--accent); }
+.cmdk-btn kbd, .cmdk kbd {
+  font-family: var(--font-main);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  color: var(--text-dim);
+}
+
+/* Command palette */
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14vh 1rem 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.cmdk-overlay[hidden] { display: none; }
+.cmdk {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: fadeUp 0.2s ease both;
+}
+.cmdk-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-dim);
+}
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.cmdk-list { max-height: 50vh; overflow-y: auto; padding: 8px; }
+.cmdk-group {
+  padding: 10px 12px 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.cmdk-item i { width: 18px; text-align: center; color: var(--accent); }
+.cmdk-item.active { background: var(--accent-dim); color: var(--text); }
+.cmdk-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmdk-sub { font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; }
+.cmdk-empty { padding: 24px; text-align: center; color: var(--text-dim); }
+.cmdk-foot {
+  display: flex;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+.cmdk-foot kbd { margin-right: 4px; }
+
+@media (max-width: 768px) {
+  .cmdk-btn kbd, .cmdk-foot { display: none; }
+  .cmdk-btn { width: 40px; padding: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg::before, .hero-bg::after { animation: none; }
+}
+
+/* =========================================
    PRINT STYLES (print actual CV)
 ========================================= */
 @media print {
-  #navbar, .hero-scroll, .hero-cta, .hero-social,
+  #navbar, #scroll-progress, .cmdk-overlay, .spot-glow, .hero-scroll, .hero-cta, .hero-social,
   .contact-form, .back-to-top, .form-note, #projects { display: none !important; }
 
   body      { background: #fff; color: #111; }
