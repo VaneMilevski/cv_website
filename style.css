@@ -1345,19 +1345,86 @@ button     { cursor: pointer; border: none; background: none; font-family: inher
 }
 @keyframes bar-shimmer { 60%, 100% { transform: translateX(100%); } }
 
-/* Cursor ring */
-.cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  width: 34px; height: 34px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 3000;
-  opacity: 0;
-  transition: opacity 0.3s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+/* Tools marquee */
+.marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  border-block: 1px solid var(--card-border);
+  background: var(--bg-alt);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-.cursor-ring.hover { width: 54px; height: 54px; background: var(--accent-dim); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  padding: 0 28px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.marquee-track span::after { content: '✦'; margin-left: 56px; color: var(--accent); opacity: 0.6; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Section titles reveal */
+.title-reveal { opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease; }
+.title-reveal.in { opacity: 1; transform: none; filter: none; }
+
+/* Timeline fill */
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 16px;
+  width: 2px;
+  height: var(--tl, 0px);
+  max-height: calc(100% - 32px);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  border-radius: 2px;
+}
+
+/* Current job: animated gradient border */
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.timeline-card:has(.timeline-badge.current)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--ang), var(--accent), var(--accent2), transparent 55%, var(--accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-border 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-border { to { --ang: 360deg; } }
+
+/* Floating back-to-top with progress ring */
+.to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  width: 48px; height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 900;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+.to-top svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.to-top circle { fill: none; stroke-width: 3; }
+.to-top .bg { stroke: var(--card-border); }
+.to-top .fg { stroke: var(--accent); stroke-linecap: round; }
 
 /* Theme switch: circular reveal */
 ::view-transition-old(root),
@@ -1365,16 +1432,16 @@ button     { cursor: pointer; border: none; background: none; font-family: inher
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
-@media (hover: none), (pointer: coarse) { .cursor-ring { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg::before, .hero-bg::after, .hero-name .accent, .skill-bar-fill::after { animation: none; }
+  .hero-bg::before, .hero-bg::after, .hero-name .accent, .skill-bar-fill::after, .marquee-track, .timeline-card::before { animation: none; }
+  .title-reveal { opacity: 1; transform: none; filter: none; }
 }
 
 /* =========================================
    PRINT STYLES (print actual CV)
 ========================================= */
 @media print {
-  #navbar, #scroll-progress, .cursor-ring, .hero-canvas, .spot-glow, .hero-scroll, .hero-cta, .hero-social,
+  #navbar, #scroll-progress, .to-top, .marquee, .hero-canvas, .spot-glow, .hero-scroll, .hero-cta, .hero-social,
   .contact-form, .back-to-top, .form-note, #projects { display: none !important; }
 
   body      { background: #fff; color: #111; }

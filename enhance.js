@@ -2,7 +2,8 @@
 /**
  * enhance.js — modern UI extras, loaded after script.js.
  *  - Scroll progress bar, hero parallax, particle network, cursor glow
- *  - Card spotlight + 3D tilt, magnetic buttons, cursor ring
+ *  - Card spotlight + 3D tilt, magnetic buttons, tools marquee
+ *  - Timeline line that fills on scroll, title reveals, floating back-to-top
  *  - Animated stat counters
  *  - Circular-reveal theme switch (View Transitions API)
  * Everything is optional: if this file fails, the site still works.
@@ -156,25 +157,62 @@
     });
   }
 
-  /* ── Cursor ring ──────────────────────────── */
-  if (finePointer && !reduceMotion) {
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    let tx = -100, ty = -100, cx = -100, cy = -100;
-    document.addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      ring.classList.toggle('hover', !!e.target.closest('a, button, input, textarea, .spot-card'));
-      ring.style.opacity = '1';
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => { ring.style.opacity = '0'; });
-    (function loop() {
-      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-      ring.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-      requestAnimationFrame(loop);
-    })();
+
+  /* ── Tools marquee (between hero and about) ─ */
+  if (hero && typeof CV !== 'undefined' && CV.tools && CV.tools.length) {
+    const strip = document.createElement('div');
+    strip.className = 'marquee';
+    strip.setAttribute('aria-hidden', 'true');
+    const row = CV.tools.map(t => `<span>${t.replace(/[<>&]/g, '')}</span>`).join('');
+    strip.innerHTML = `<div class="marquee-track">${row}${row}</div>`;
+    hero.after(strip);
   }
+
+  /* ── Section titles: blur-in reveal ───────── */
+  const heads = document.querySelectorAll('.section-header');
+  if (!reduceMotion) {
+    const hio = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        hio.unobserve(en.target);
+      });
+    }, { threshold: 0.3 });
+    heads.forEach(h => { h.classList.add('title-reveal'); hio.observe(h); });
+  }
+
+  /* ── Timeline line fills as you scroll ────── */
+  const timeline = document.querySelector('.timeline');
+  function updateTimeline() {
+    if (!timeline) return;
+    const r = timeline.getBoundingClientRect();
+    const filled = Math.min(Math.max(innerHeight * 0.6 - r.top, 0), r.height);
+    timeline.style.setProperty('--tl', `${filled}px`);
+  }
+  if (timeline) {
+    addEventListener('scroll', updateTimeline, { passive: true });
+    addEventListener('resize', updateTimeline);
+    updateTimeline();
+  }
+
+  /* ── Floating back-to-top with progress ring ─ */
+  const toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="21"/><circle class="fg" cx="24" cy="24" r="21"/></svg><i class="fas fa-arrow-up"></i>`;
+  document.body.appendChild(toTop);
+  const fg = toTop.querySelector('.fg');
+  const C = 2 * Math.PI * 21;
+  fg.style.strokeDasharray = C;
+  function updateToTop() {
+    const max = root.scrollHeight - root.clientHeight;
+    const p = max > 0 ? root.scrollTop / max : 0;
+    fg.style.strokeDashoffset = C * (1 - p);
+    toTop.classList.toggle('show', root.scrollTop > 600);
+  }
+  addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
   /* ── Animated counters ────────────────────── */
   const counters = document.querySelectorAll('.stat-number');
